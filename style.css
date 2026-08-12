@@ -1,0 +1,569 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=PT+Mono&display=swap');
+
+:root {
+  --color-navy: #34495e;
+  --color-teal: #b5d1cc;
+  --color-teal-text: #37532f;
+  --color-yellow: #fbe6a0;
+  --color-yellow-text: #222222;
+  --color-cream: #f3eee8;
+  --color-orange: #f0510e;
+  --color-gray: #979797;
+  --font-serif: 'Lora', serif;
+  --font-mono: 'PT Mono', monospace;
+
+  --band-padding-x: clamp(24px, 8vw, 180px);
+  --band-padding-y: clamp(48px, 8vw, 100px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* The browser default <figure> margin (~1em) was inflating every gap in the
+   timeline/follow-up figure columns without being visible as a rule anywhere. */
+figure {
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--color-navy);
+  background: var(--color-navy);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 50px);
+  letter-spacing: -0.33px;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 50px);
+  letter-spacing: -0.33px;
+}
+
+h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.33px;
+}
+
+p {
+  margin: 0 0 1em 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.band {
+  padding: var(--band-padding-y) var(--band-padding-x);
+}
+
+.band-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+/* Trailing margin on the last block would otherwise add to the band's
+   bottom padding. */
+.band-inner > :last-child,
+.band-inner > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.band--dark {
+  background: var(--color-navy);
+  color: #ffffff;
+}
+
+.band--teal {
+  background: var(--color-teal);
+  color: var(--color-teal-text);
+}
+
+.band--white {
+  background: #ffffff;
+  color: var(--color-teal-text);
+}
+
+.band--yellow {
+  background: var(--color-yellow);
+  color: var(--color-yellow-text);
+}
+
+.band--cream {
+  background: var(--color-cream);
+  color: #222222;
+}
+
+/* Intro */
+
+.intro-block {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.intro-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.lede {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.6;
+  max-width: 46em;
+}
+
+.meta p {
+  font-size: clamp(15px, 1.8vw, 22px);
+  line-height: 1.8;
+}
+
+.meta-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.meta .footnote {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.meta a {
+  text-decoration: underline;
+}
+
+/* Challenge / Impact banner split layout */
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.split-copy {
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.8;
+  max-width: 32em;
+  margin: 0;
+}
+
+/* Timeline / Follow-up placeholders */
+
+.placeholder-note {
+  font-family: var(--font-mono);
+  font-style: italic;
+  opacity: 0.7;
+  margin-top: 24px;
+}
+
+/* Project timeline */
+
+/* These two sections use the wider 1512px Figma frame (60px gutters),
+   unlike the text bands which sit in a 1152px column. */
+#timeline,
+#followup {
+  padding-left: clamp(24px, 4vw, 60px);
+  padding-right: clamp(24px, 4vw, 60px);
+}
+
+#timeline .band-inner,
+#followup .band-inner {
+  max-width: 1392px;
+}
+
+.timeline-layout {
+  display: grid;
+  grid-template-columns: 260px auto 1fr;
+  gap: 40px;
+  align-items: stretch;
+  transition: grid-template-columns 0.2s ease;
+}
+
+.timeline-layout.is-collapsed {
+  grid-template-columns: 60px auto 1fr;
+}
+
+.timeline-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-layout.is-collapsed .timeline-intro {
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+.timeline-layout.is-collapsed .timeline-intro h2 {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.timeline-intro-copy {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-intro-copy p {
+  margin: 0;
+}
+
+.timeline-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-left: 1px solid #d9d9d9;
+  padding-left: 40px;
+  align-self: stretch;
+}
+
+/* The timeline title is a standing label, not its own column of copy, so the
+   only rule sits between the tabs and the content. */
+#timeline .timeline-tabs {
+  border-left: none;
+}
+
+.timeline-tab {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-gray);
+  cursor: pointer;
+  text-align: left;
+}
+
+.timeline-tab.is-active {
+  color: var(--color-orange);
+}
+
+.timeline-panel {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.timeline-detail {
+  flex: 0 0 286px;
+  width: 286px;
+  border-left: 1px solid #d9d9d9;
+  padding-left: 40px;
+}
+
+.timeline-panel--text-only .timeline-detail {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.timeline-number {
+  font-family: var(--font-serif);
+  font-size: 50px;
+  margin: 0 0 16px 0;
+}
+
+.timeline-date {
+  font-size: 22px;
+  margin: 0 0 24px 0;
+}
+
+.timeline-title {
+  font-size: 24px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.timeline-description {
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-list {
+  list-style: disc;
+  padding-left: 1.2em;
+  margin: 0;
+}
+
+.timeline-list li {
+  margin-bottom: 8px;
+}
+
+.followup-heading {
+  font-size: clamp(30px, 4vw, 50px);
+  margin: 0 0 8px 0;
+}
+
+#followup .followup-heading,
+#followup .timeline-date,
+#followup .timeline-title {
+  color: var(--color-orange);
+}
+
+.timeline-description p {
+  margin: 0;
+}
+
+.timeline-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-left: 1px solid #d9d9d9;
+  padding-left: 40px;
+}
+
+.timeline-figure--split {
+  display: grid;
+  grid-template-columns: var(--fig-ratio, 1fr 3fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.timeline-figure--row {
+  display: grid;
+  grid-template-columns: var(--fig-ratio);
+  gap: var(--fig-gap, 24px);
+  align-items: start;
+}
+
+.fig-col > .timeline-figure-images + figcaption {
+  margin-top: 12px;
+  display: block;
+}
+
+.timeline-figure-images {
+  display: grid;
+  grid-template-columns: repeat(var(--img-cols, 1), 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+/* Crop frame: the div is the visible window, the img is scaled/offset inside
+   it exactly as the image is cropped in Figma. */
+.fig-img {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.fig-img img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* Overlapping image groups (Figma collages) */
+.timeline-collage {
+  position: relative;
+  width: 100%;
+}
+
+.collage-item {
+  position: absolute;
+  overflow: hidden;
+}
+
+.collage-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collage-item--plain {
+  overflow: visible;
+}
+
+.collage-item--plain img {
+  object-fit: contain;
+}
+
+.timeline-figure > .timeline-figure-images {
+  margin-bottom: 12px;
+}
+
+.timeline-figure figcaption + .timeline-figure-images {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.timeline-figure figcaption {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.timeline-figure figcaption a {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .timeline-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: none;
+    border-top: 1px solid #d9d9d9;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .timeline-panel {
+    flex-direction: column;
+  }
+
+  .timeline-detail {
+    flex: none;
+    width: auto;
+    border-left: none;
+    border-top: 1px solid #d9d9d9;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .timeline-figures {
+    border-left: none;
+    border-top: 1px solid #d9d9d9;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .timeline-layout.is-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-layout.is-collapsed .timeline-intro {
+    align-items: flex-start;
+    padding-top: 0;
+  }
+
+  .timeline-layout.is-collapsed .timeline-intro h2 {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .timeline-figure--split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.accent-heading {
+  color: var(--color-orange);
+}
+
+/* Impact stats */
+
+.stat-band .band-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.impact-divider {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: none;
+  border-top: 1px solid rgba(34, 34, 34, 0.35);
+}
+
+.stat-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.stat-title {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-subtitle {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(16px, 2vw, 22px);
+  margin: 0;
+}
+
+.stat-number {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.big-num {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 0;
+}
+
+.small-note {
+  font-size: 16px;
+  margin: 0;
+}
+
+.stat-list {
+  list-style: disc;
+  font-size: clamp(15px, 1.8vw, 22px);
+  line-height: 1.8;
+}
+
+.stat-list li {
+  margin-bottom: 4px;
+}
+
+/* Footer */
+
+.footer-copy {
+  font-size: clamp(15px, 1.8vw, 22px);
+  line-height: 1.8;
+  max-width: 50em;
+}
+
+.footer-links {
+  font-size: clamp(15px, 1.8vw, 22px);
+}
+
+.footer-links a {
+  text-decoration: underline;
+}
